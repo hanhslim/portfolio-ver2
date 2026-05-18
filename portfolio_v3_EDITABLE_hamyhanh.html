@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ha My Hanh Nguyen — Portfolio S4</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --navy: #0a1628;
+  --navy2: #132240;
+  --gold: #c9a84c;
+  --gold2: #e8c97a;
+  --cream: #f8f5ef;
+  --white: #ffffff;
+  --muted: #8a8a8a;
+  --border: rgba(201,168,76,0.25);
+  --red-accent: #b03a2e;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ===== CURSOR ===== */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all 0.15s ease;
+  opacity: 0.5;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(10,22,40,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+nav ul { list-style:none; display:flex; gap:2.5rem; }
+nav ul a {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+nav ul a:hover { color: var(--gold); }
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset:0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(176,58,46,0.06) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero-content { position: relative; z-index:2; max-width: 800px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid var(--border);
+  padding: 0.4rem 1rem; margin-bottom: 2rem;
+  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-tag::before {
+  content:''; width:6px; height:6px;
+  background: var(--gold); border-radius:50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 400; line-height: 1.05;
+  opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+}
+h1 em { color: var(--gold); font-style: italic; }
+.hero-sub {
+  font-size: 1.05rem; color: rgba(255,255,255,0.6);
+  margin-top: 1.5rem; max-width: 540px;
+  opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
+}
+.hero-pills {
+  display: flex; gap: 0.7rem; flex-wrap: wrap;
+  margin-top: 2.5rem;
+  opacity: 0; animation: fadeUp 0.9s 0.8s forwards;
+}
+.pill {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; letter-spacing: 0.08em;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem; color: var(--gold2);
+  transition: all 0.2s;
+}
+.pill:hover { background: rgba(201,168,76,0.18); transform: translateY(-2px); }
+.pill i { font-size: 0.85rem; }
+
+.hero-stats {
+  display: flex; align-items: center; gap: 2rem;
+  margin-top: 3rem; padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  opacity: 0; animation: fadeUp 0.9s 1s forwards;
+}
+.hstat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700; color: var(--gold);
+  line-height: 1;
+}
+.hstat-lbl {
+  font-size: 0.7rem; color: rgba(255,255,255,0.4);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;
+}
+.hstat-sep {
+  width: 1px; height: 40px; background: var(--border);
+}
+
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.3); font-size: 0.65rem; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0; animation: fadeUp 1s 1.2s forwards;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(var(--gold), transparent);
+  animation: scrollDown 1.5s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top}
+  51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom}
+}
+
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== SECTIONS ===== */
+section { padding: 7rem 4rem; max-width: 1100px; margin: 0 auto; }
+.section-eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.section-eyebrow::after {
+  content:''; flex:1; max-width:60px; height:1px; background:var(--gold); opacity:0.4;
+}
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400; line-height: 1.2;
+  margin-bottom: 1rem;
+}
+h2 em { color: var(--gold); font-style: italic; }
+.section-intro { color: rgba(255,255,255,0.55); max-width: 600px; margin-bottom: 3.5rem; }
+
+/* DIVIDER */
+.gold-divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.25; margin: 0;
+}
+
+/* ===== QUI ===== */
+#qui { background: var(--navy2); }
+.qui-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+}
+.qui-text p { color: rgba(255,255,255,0.7); margin-bottom: 1rem; }
+.qui-text p strong { color: var(--gold2); font-weight: 600; }
+.lang-row {
+  display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;
+}
+.lang-badge {
+  display: flex; align-items: center; gap: 0.5rem;
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem; font-size: 0.8rem; color: var(--gold2);
+}
+.lang-badge i { font-size: 1.1rem; }
+.timeline {
+  border-left: 1px solid var(--border); padding-left: 2rem;
+}
+.tl-item { position: relative; margin-bottom: 1.8rem; }
+.tl-dot {
+  position: absolute; left:-2.45rem; top:0.3rem;
+  width: 10px; height: 10px;
+  background: var(--gold); border-radius: 50%;
+  border: 2px solid var(--navy2);
+}
+.tl-year {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.2rem;
+}
+.tl-title { font-size: 0.95rem; font-weight: 500; }
+.tl-sub { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
+
+/* ===== EXPERIENCE ===== */
+.exp-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+.exp-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  padding: 2rem 2.5rem;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.exp-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background: var(--gold); transform: scaleY(0); transform-origin: bottom;
+  transition: transform 0.35s ease;
+}
+.exp-card:hover { background: rgba(201,168,76,0.05); transform: translateX(4px); }
+.exp-card:hover::before { transform: scaleY(1); }
+.exp-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem;
+}
+.exp-title { font-size: 1.05rem; font-weight: 600; }
+.exp-company {
+  font-size: 0.85rem; color: var(--gold2); margin-top: 0.2rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.exp-badge {
+  font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  background: rgba(201,168,76,0.12); border: 1px solid var(--border);
+  padding: 0.3rem 0.8rem; color: var(--gold); white-space: nowrap;
+}
+.exp-date {
+  font-size: 0.7rem; color: rgba(255,255,255,0.35);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.exp-list { list-style: none; padding:0; }
+.exp-list li {
+  padding: 0.4rem 0 0.4rem 1.5rem;
+  font-size: 0.88rem; color: rgba(255,255,255,0.65);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  position: relative;
+}
+.exp-list li:last-child { border-bottom: none; }
+.exp-list li::before {
+  content: '—'; position: absolute; left:0;
+  color: var(--gold); font-weight: 300;
+}
+.exp-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+.exp-tag {
+  font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+  background: rgba(201,168,76,0.07); border: 1px solid rgba(201,168,76,0.15);
+  padding: 0.25rem 0.7rem; color: rgba(255,255,255,0.5);
+}
+
+/* ===== COMPÉTENCES ===== */
+#competences { background: var(--navy2); }
+.comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.comp-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  padding: 1.8rem;
+  transition: transform 0.3s, background 0.3s;
+}
+.comp-card:hover { transform: translateY(-4px); background: rgba(201,168,76,0.04); }
+.comp-icon {
+  width: 44px; height: 44px;
+  background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem; font-size: 1.2rem; color: var(--gold);
+}
+.comp-label {
+  font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.4rem;
+}
+.comp-title { font-size: 1rem; font-weight: 500; margin-bottom: 0.3rem; }
+.comp-level { font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-bottom: 1.2rem; font-style: italic; }
+.ac-list { list-style: none; padding: 0; }
+.ac-item {
+  display: flex; gap: 0.8rem; align-items: flex-start;
+  padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.82rem; color: rgba(255,255,255,0.6);
+}
+.ac-item:last-child { border-bottom: none; }
+.ac-code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.62rem; color: var(--gold);
+  background: rgba(201,168,76,0.08);
+  padding: 0.15rem 0.4rem; min-width: 52px; text-align: center;
+  margin-top: 1px; white-space: nowrap;
+}
+.proof-box {
+  margin-top: 1.2rem; padding: 0.8rem 1rem;
+  background: rgba(201,168,76,0.05); border-left: 2px solid var(--gold);
+  font-size: 0.78rem; color: rgba(255,255,255,0.5);
+}
+.proof-box strong { color: var(--gold2); }
+
+/* TOOLS */
+.tools-section { margin-top: 4rem; }
+.tools-grid { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+.tool-chip {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.5rem 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.65);
+  transition: all 0.2s;
+}
+.tool-chip i { font-size: 0.9rem; color: var(--gold); }
+.tool-chip:hover { border-color: var(--gold); color: var(--white); }
+
+/* ===== PROJETS ===== */
+.proj-grid { display: flex; flex-direction: column; gap: 2rem; }
+.proj-card {
+  display: grid; grid-template-columns: 280px 1fr;
+  border: 1px solid var(--border);
+  overflow: hidden; transition: all 0.3s;
+}
+.proj-card:hover { border-color: var(--gold); }
+.proj-left {
+  background: rgba(201,168,76,0.06);
+  padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;
+  border-right: 1px solid var(--border);
+}
+.proj-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem; color: rgba(201,168,76,0.15);
+  font-weight: 700; line-height: 1; margin-bottom: auto;
+}
+.proj-label-sm {
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.proj-title { font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+.proj-type {
+  margin-top: 1rem; font-size: 0.65rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.3);
+}
+.proj-right { padding: 2rem 2.5rem; }
+.proj-desc { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1.2rem; }
+.proj-comp { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; }
+.proj-comp strong { color: var(--gold2); }
+.proj-learn {
+  margin-top: 1rem; padding: 0.8rem 1rem;
+  background: rgba(255,255,255,0.02); border-left: 2px solid rgba(201,168,76,0.4);
+  font-size: 0.8rem; color: rgba(255,255,255,0.5);
+  font-style: italic;
+}
+.proj-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+.proj-tag {
+  font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+  background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);
+  padding: 0.25rem 0.7rem; color: var(--gold2);
+}
+
+/* ORAL TIP */
+.oral-tip {
+  margin-top: 2rem; padding: 1.5rem 2rem;
+  border: 1px solid rgba(176,58,46,0.4);
+  background: rgba(176,58,46,0.05);
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.oral-tip i { font-size: 1.3rem; color: var(--red-accent); margin-top: 2px; }
+.oral-tip p { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+.oral-tip p strong { color: rgba(255,255,255,0.85); }
+
+/* ===== CONTACT ===== */
+#contact { background: var(--navy2); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+.contact-card {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  padding: 2rem; transition: all 0.3s;
+}
+.contact-card:hover { background: rgba(201,168,76,0.05); }
+.contact-icon {
+  width: 48px; height: 48px;
+  background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--gold); margin-bottom: 1rem;
+}
+.contact-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+.contact-value { font-size: 0.95rem; color: rgba(255,255,255,0.8); }
+.contact-value a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(201,168,76,0.3); }
+.contact-value a:hover { color: var(--gold); }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center; padding: 2.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-right.visible { opacity: 1; transform: none; }
+
+/* stagger children */
+.stagger > * { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0s; }
+.stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.12s; }
+.stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.24s; }
+.stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.36s; }
+.stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.48s; }
+
+/* NOTE WIX */
+.wix-note {
+  background: rgba(201,168,76,0.05); border: 1px dashed rgba(201,168,76,0.3);
+  padding: 1rem 1.5rem; margin: 1.5rem 0;
+  font-size: 0.78rem; color: rgba(255,255,255,0.45); font-style: italic;
+}
+.wix-note strong { color: var(--gold); }
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  nav ul { display: none; }
+  section { padding: 5rem 1.5rem; }
+  #hero { padding: 0 1.5rem; }
+  .qui-grid, .comp-grid, .contact-grid { grid-template-columns: 1fr; }
+  .proj-card { grid-template-columns: 1fr; }
+  .proj-left { border-right: none; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ha My Hanh</div>
+  <ul>
+    <li><a href="#hero"><i class="fa-solid fa-house" style="font-size:0.75rem;margin-right:4px"></i>Accueil</a></li>
+    <li><a href="#qui">Qui je suis</a></li>
+    <li><a href="#experience">Expériences</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="max-width:100%;padding:0 4rem;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span>BUT QLIO · Organisation &amp; Supply Chain · S4 · 2025–2026</span>
+    </div>
+    <h1><span data-editable data-label="Prénom">Ha My Hanh</span><br><em data-editable data-label="Nom">Nguyen</em></h1>
+    <p class="hero-sub"><span data-editable data-label="Bio accueil">Étudiante en alternance à l'IUT de Montreuil · Passionnée par la supply chain, la gestion des stocks et l'amélioration continue des flux opérationnels.</span></p>
+    <div class="hero-pills">
+      <span class="pill"><i class="fa-solid fa-boxes-stacking"></i> Gestion des stocks</span>
+      <span class="pill"><i class="fa-solid fa-route"></i> Supply Chain</span>
+      <span class="pill"><i class="fa-solid fa-chart-line"></i> Amélioration continue</span>
+      <span class="pill"><i class="fa-solid fa-table"></i> Excel avancé</span>
+      <span class="pill"><i class="fa-solid fa-industry"></i> MRP · GPAO</span>
+      <span class="pill"><i class="fa-solid fa-broom"></i> 5S · PDCA</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num"><span data-editable data-label="Stat: années expérience">3+</span></div><div class="hstat-lbl">ans d'expérience terrain</div></div>
+      <div class="hstat-sep"></div>
+      <div class="hstat"><div class="hstat-num"><span data-editable data-label="Stat: langues">3</span></div><div class="hstat-lbl">langues maîtrisées</div></div>
+      <div class="hstat-sep"></div>
+      <div class="hstat"><div class="hstat-num"><span data-editable data-label="Stat: compétences">5</span></div><div class="hstat-lbl">compétences BUT2</div></div>
+      <div class="hstat-sep"></div>
+      <div class="hstat"><div class="hstat-num"><span data-editable data-label="Stat: niveau langue">B2</span></div><div class="hstat-lbl">Français &amp; Anglais</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Défiler</span>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- QUI JE SUIS -->
+<section id="qui">
+  <div class="reveal">
+    <div class="section-eyebrow">01</div>
+    <h2>Qui je <em>suis</em></h2>
+    <p class="section-intro"><span data-editable data-label="Intro Qui je suis">Une étudiante vietnamienne déterminée, avec une vraie expérience terrain en logistique.</span></p>
+  </div>
+  <div class="qui-grid">
+    <div class="qui-text reveal-left">
+      <p>Je m'appelle <strong>Ha My Hanh Nguyen</strong>, étudiante de 24 ans originaire de Hô-Chi-Minh-Ville, installée en France depuis 2019. Mon parcours est atypique : avant d'intégrer le BUT QLIO, j'ai acquis <strong>plus de 3 ans d'expérience terrain</strong> en gestion des stocks au Vietnam, puis en alternance en France.</p>
+      <p>Ce qui me distingue : je ne découvre pas la logistique sur les bancs de l'IUT — je la pratique chaque jour à l'<strong>Île aux Trésors</strong> (Le Perreux-sur-Marne), où je gère concrètement les stocks, réorganise les espaces et optimise les flux d'un magasin de déstockage multiréférences.</p>
+      <p>Rigoureuse, autonome et curieuse, je connecte naturellement la théorie académique à la réalité opérationnelle. Trilingue (vietnamien, français B2, anglais B2), je suis à l'aise dans des environnements multiculturels.</p>
+
+      <div class="lang-row">
+        <div class="lang-badge"><i class="fa-solid fa-flag"></i> Vietnamien <span style="font-size:0.65rem;opacity:0.5">Natif</span></div>
+        <div class="lang-badge"><i class="fa-solid fa-flag"></i> Français <span style="font-size:0.65rem;opacity:0.5">B2 — DULF</span></div>
+        <div class="lang-badge"><i class="fa-solid fa-flag"></i> Anglais <span style="font-size:0.65rem;opacity:0.5">B2 — IELTS</span></div>
+      </div>
+    </div>
+
+    <div class="reveal-right" style="transition-delay:0.15s">
+      <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;">Mon parcours</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2024 — En cours</div>
+          <div class="tl-title">BUT QLIO — Organisation &amp; Supply Chain</div>
+          <div class="tl-sub">IUT de Montreuil · En alternance</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2022 — 2023</div>
+          <div class="tl-title">DULF B1–B2 — Langue française</div>
+          <div class="tl-sub">CIREFE · Université Rennes 2</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2019 — 2020</div>
+          <div class="tl-title">DULF A1–A2 — Langue française</div>
+          <div class="tl-sub">CIDEF · Université Catholique de l'Ouest, Angers</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2015 — 2018</div>
+          <div class="tl-title">Baccalauréat Sciences</div>
+          <div class="tl-sub">Lycée Nguyen Huu Huan · Hô-Chi-Minh-Ville</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- EXPÉRIENCES -->
+<section id="experience" style="max-width:1100px;margin:0 auto;">
+  <div class="reveal">
+    <div class="section-eyebrow">02</div>
+    <h2>Expériences <em>professionnelles</em></h2>
+    <p class="section-intro"><span data-editable data-label="Intro Expériences">Du terrain avant tout — 3 ans d'expérience cumulée en gestion des stocks avant même le BUT.</span></p>
+  </div>
+
+  <div class="exp-grid stagger">
+
+    <!-- EXP 1 -->
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title"><i class="fa-solid fa-store" style="color:var(--gold);margin-right:0.5rem;font-size:0.9rem"></i>Assistante Gestion des Stocks</div>
+          <div class="exp-company"><i class="fa-solid fa-building"></i> <span data-editable data-label="Entreprise 1">Île aux Trésors — Le Perreux-sur-Marne</span></div>
+        </div>
+        <div style="text-align:right">
+          <div class="exp-badge">Alternance</div>
+          <div class="exp-date" style="margin-top:0.5rem"><span data-editable data-label="Période alternance">Sept. 2024 — En cours</span></div>
+        </div>
+      </div>
+      <ul class="exp-list">
+        <li>Gestion quotidienne du stock : contrôle des niveaux, facing, réassort, gestion antivol</li>
+        <li>Réduction des ruptures en rayon grâce à l'optimisation des implantations produits</li>
+        <li>Préparation et réalisation d'inventaires tournants : correction des écarts, mise à jour des fiches produits</li>
+        <li>Réorganisation complète de la réserve selon la méthode <strong style="color:var(--gold2)">5S</strong> → amélioration du flux de rangement et réduction du temps de recherche produit</li>
+        <li>Suivi des anomalies stock/ventes et communication avec la responsable logistique</li>
+        <li>Proposition d'amélioration du flux client au sein du magasin</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">5S</span>
+        <span class="exp-tag">Inventaires tournants</span>
+        <span class="exp-tag">Gestion des ruptures</span>
+        <span class="exp-tag">Optimisation flux</span>
+        <span class="exp-tag">Contrôle qualité</span>
+      </div>
+    </div>
+
+    <!-- EXP 2 -->
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title"><i class="fa-solid fa-warehouse" style="color:var(--gold);margin-right:0.5rem;font-size:0.9rem"></i>Assistante Gestion des Stocks</div>
+          <div class="exp-company"><i class="fa-solid fa-location-dot"></i> <span data-editable data-label="Entreprise 2">and.above — Hô-Chi-Minh-Ville, Vietnam</span></div>
+        </div>
+        <div style="text-align:right">
+          <div class="exp-badge">Freelance</div>
+          <div class="exp-date" style="margin-top:0.5rem"><span data-editable data-label="Période and.above">Sept. 2018 — Fév. 2022</span></div>
+        </div>
+      </div>
+      <ul class="exp-list">
+        <li>Réception des marchandises : contrôle qualité + quantités, déclaration des anomalies</li>
+        <li>Organisation complète de la réserve selon la rotation des produits</li>
+        <li>Suivi des ruptures et préparation des alertes de réapprovisionnement</li>
+        <li>Inventaires mensuels + mise à jour des écarts sur <strong style="color:var(--gold2)">Excel</strong></li>
+        <li>Préparation des commandes clients, coordination entre logistique et vente</li>
+        <li>Administration &amp; reporting : tableaux de bord Excel, indicateurs de stock</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">Excel TCD</span>
+        <span class="exp-tag">Reporting</span>
+        <span class="exp-tag">Réapprovisionnement</span>
+        <span class="exp-tag">Coordination logistique</span>
+      </div>
+    </div>
+
+    <!-- EXP 3 -->
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title"><i class="fa-solid fa-headset" style="color:var(--gold);margin-right:0.5rem;font-size:0.9rem"></i>Telesales</div>
+          <div class="exp-company"><i class="fa-solid fa-location-dot"></i> <span data-editable data-label="Entreprise 3">Chau Hoa Viet Co. LTD — Hô-Chi-Minh-Ville</span></div>
+        </div>
+        <div style="text-align:right">
+          <div class="exp-badge">Stage</div>
+          <div class="exp-date" style="margin-top:0.5rem"><span data-editable data-label="Période stage">Mai — Août 2018</span></div>
+        </div>
+      </div>
+      <ul class="exp-list">
+        <li>Conseil client par téléphone et suivi des commandes</li>
+        <li>Mise à jour de la base CRM et qualification des besoins clients</li>
+        <li>Relances commerciales et fidélisation</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">CRM</span>
+        <span class="exp-tag">Relation client</span>
+        <span class="exp-tag">Suivi commandes</span>
+      </div>
+    </div>
+
+    <!-- BÉNÉVOLAT -->
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title"><i class="fa-solid fa-heart-pulse" style="color:var(--red-accent);margin-right:0.5rem;font-size:0.9rem"></i>Logistique humanitaire — Crise Covid-19</div>
+          <div class="exp-company"><i class="fa-solid fa-location-dot"></i> Vietnam</div>
+        </div>
+        <div style="text-align:right">
+          <div class="exp-badge" style="border-color:rgba(176,58,46,0.4);color:var(--red-accent)">Bénévolat</div>
+          <div class="exp-date" style="margin-top:0.5rem">2020 — 2021</div>
+        </div>
+      </div>
+      <ul class="exp-list">
+        <li>Préparation et distribution de <strong style="color:var(--gold2)">300 repas/jour</strong> pour populations en difficulté</li>
+        <li>Organisation de la production de <strong style="color:var(--gold2)">1 500 repas végétariens</strong> pour patients Covid</li>
+      </ul>
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.35);font-style:italic;margin-top:1rem;">
+        <i class="fa-solid fa-quote-left" style="font-size:0.7rem;margin-right:4px;color:var(--gold)"></i>
+        Une expérience qui m'a appris la gestion sous contrainte, la coordination d'équipe et la logistique en situation d'urgence.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- COMPÉTENCES -->
+<section id="competences">
+  <div class="reveal">
+    <div class="section-eyebrow">03</div>
+    <h2>Compétences <em>BUT QLIO</em></h2>
+    <p class="section-intro">Parcours Organisation &amp; Supply Chain — Niveau BUT 2. Compétences démontrées par la preuve.</p>
+  </div>
+
+  <div class="comp-grid stagger">
+
+    <div class="comp-card">
+      <div class="comp-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+      <div class="comp-label">UE 1.2</div>
+      <div class="comp-title">Logistique — Niveau 2</div>
+      <div class="comp-level">Appliquer les techniques de gestion des flux en qualité de technicien</div>
+      <ul class="ac-list">
+        <li class="ac-item"><span class="ac-code">AC21.01</span>Cartographier les flux dans un établissement</li>
+        <li class="ac-item"><span class="ac-code">AC21.02</span>Exécuter une gestion de stock</li>
+        <li class="ac-item"><span class="ac-code">AC21.03</span>Renseigner les données dans un SI</li>
+        <li class="ac-item"><span class="ac-code">AC21.04</span>Exécuter et suivre un planning de production</li>
+        <li class="ac-item"><span class="ac-code">AC21.05</span>Identifier flux poussé / flux tiré</li>
+        <li class="ac-item"><span class="ac-code">AC21.06</span>Identifier les partenaires externes</li>
+      </ul>
+      <div class="proof-box"><strong>✓ Preuves :</strong> Alternance Île aux Trésors · Projet GPAO Odyssée (MRP) · Projet optimisation flux (analyse ABC)</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon"><i class="fa-solid fa-gears"></i></div>
+      <div class="comp-label">UE 1.1</div>
+      <div class="comp-title">Organisation — Niveau 2</div>
+      <div class="comp-level">Organiser et améliorer un système de production en qualité de technicien</div>
+      <ul class="ac-list">
+        <li class="ac-item"><span class="ac-code">AC21.01</span>Implanter en optimisant les temps de transfert</li>
+        <li class="ac-item"><span class="ac-code">AC21.02</span>Organiser les données du système de production</li>
+        <li class="ac-item"><span class="ac-code">AC21.03</span>Caractériser un système de production</li>
+        <li class="ac-item"><span class="ac-code">AC21.04</span>Planifier les tâches d'un projet simple</li>
+        <li class="ac-item"><span class="ac-code">AC21.05</span>Calculer les outils de production</li>
+      </ul>
+      <div class="proof-box"><strong>✓ Preuves :</strong> Réorganisation réserve 5S (alternance) · Simulation GPAO · Gestion de projets IUT</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+      <div class="comp-label">UE 1.3</div>
+      <div class="comp-title">Qualité — Niveau 2</div>
+      <div class="comp-level">Maîtriser la qualité dans une entreprise en qualité de technicien</div>
+      <ul class="ac-list">
+        <li class="ac-item"><span class="ac-code">AC21.01</span>Effectuer une démarche d'amélioration continue</li>
+        <li class="ac-item"><span class="ac-code">AC21.02</span>Collecter, analyser et exploiter des données</li>
+        <li class="ac-item"><span class="ac-code">AC21.03</span>Mesurer et améliorer la performance</li>
+        <li class="ac-item"><span class="ac-code">AC21.04</span>Animer des équipes sur un projet</li>
+        <li class="ac-item"><span class="ac-code">AC21.05</span>Organiser et mettre en œuvre un audit</li>
+        <li class="ac-item"><span class="ac-code">AC21.06</span>Fiabiliser la mesure</li>
+      </ul>
+      <div class="proof-box"><strong>✓ Preuves :</strong> 5S alternance · PDCA · Kanban · Contrôle qualité réception</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon"><i class="fa-solid fa-network-wired"></i></div>
+      <div class="comp-label">Supply Chain</div>
+      <div class="comp-title">Supply Chain — Niveau 1</div>
+      <div class="comp-level">Réaliser les opérations de logistique externe</div>
+      <ul class="ac-list">
+        <li class="ac-item"><span class="ac-code">AC11.01</span>Identifier les flux et contraintes de la chaîne</li>
+        <li class="ac-item"><span class="ac-code">AC11.02</span>Distinguer les acteurs de la chaîne logistique</li>
+        <li class="ac-item"><span class="ac-code">AC11.03</span>Exécuter des opérations logistiques simples</li>
+      </ul>
+      <div class="proof-box"><strong>✓ Preuves :</strong> Coordination logistique-vente (and.above) · Suivi réapprovisionnement · Analyse ABC</div>
+    </div>
+
+  </div>
+
+  <div class="tools-section reveal">
+    <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Outils maîtrisés</div>
+    <div class="tools-grid">
+      <div class="tool-chip"><i class="fa-solid fa-file-excel"></i> Excel avancé (TCD)</div>
+      <div class="tool-chip"><i class="fa-solid fa-database"></i> ERP</div>
+      <div class="tool-chip"><i class="fa-solid fa-microchip"></i> GPAO Odyssée</div>
+      <div class="tool-chip"><i class="fa-solid fa-diagram-project"></i> MRP</div>
+      <div class="tool-chip"><i class="fa-solid fa-chess-board"></i> Kanban</div>
+      <div class="tool-chip"><i class="fa-solid fa-broom"></i> Méthode 5S</div>
+      <div class="tool-chip"><i class="fa-solid fa-arrows-spin"></i> PDCA</div>
+      <div class="tool-chip"><i class="fa-solid fa-fish-fins"></i> Ishikawa</div>
+      <div class="tool-chip"><i class="fa-solid fa-chart-pie"></i> Analyse ABC</div>
+      <div class="tool-chip"><i class="fa-solid fa-address-card"></i> CRM</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PROJETS / SAÉ -->
+<section id="projets" style="max-width:1100px;margin:0 auto;">
+  <div class="reveal">
+    <div class="section-eyebrow">04</div>
+    <h2>Projets &amp; <em>SAÉ</em></h2>
+    <p class="section-intro"><span data-editable data-label="Intro Projets">Des réalisations concrètes qui démontrent mes compétences en action.</span></p>
+  </div>
+
+  <div class="proj-grid stagger" style="margin-top:2rem;">
+
+    <div class="proj-card">
+      <div class="proj-left">
+        <div class="proj-num">01</div>
+        <div>
+          <div class="proj-label-sm">SAÉ / Projet IUT</div>
+          <div class="proj-title"><span data-editable data-label="Titre projet 1">Simulation GPAO Odyssée</span></div>
+          <div class="proj-type"><i class="fa-solid fa-graduation-cap" style="margin-right:4px;color:var(--gold)"></i> IUT de Montreuil</div>
+        </div>
+      </div>
+      <div class="proj-right">
+        <p class="proj-desc">Simulation complète d'un système de gestion de production assistée par ordinateur. Analyse des ruptures, planification MRP, ordonnancement des tâches et optimisation des niveaux de stocks.</p>
+        <p class="proj-comp"><strong>Compétences mobilisées :</strong> Logistique AC21.02 (gestion de stock), AC21.03 (SI), AC21.04 (planning) · Organisation AC21.05 (calcul outils de production)</p>
+        <div class="proj-learn">
+          <i class="fa-solid fa-lightbulb" style="color:var(--gold);margin-right:6px;font-size:0.8rem"></i>
+          Lire un plan directeur de production, calculer des besoins nets, comprendre les liens entre ordonnancement et flux réels en entreprise.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">MRP</span>
+          <span class="proj-tag">Ordonnancement</span>
+          <span class="proj-tag">Gestion des stocks</span>
+          <span class="proj-tag">GPAO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-left">
+        <div class="proj-num">02</div>
+        <div>
+          <div class="proj-label-sm">SAÉ / Projet IUT</div>
+          <div class="proj-title"><span data-editable data-label="Titre projet 2">Optimisation d'un flux logistique</span></div>
+          <div class="proj-type"><i class="fa-solid fa-graduation-cap" style="margin-right:4px;color:var(--gold)"></i> IUT de Montreuil</div>
+        </div>
+      </div>
+      <div class="proj-right">
+        <p class="proj-desc">Analyse d'un flux logistique existant, identification des goulots et zones d'amélioration. Création d'un tableau de bord Excel avec suivi des KPI et analyse ABC des références produits.</p>
+        <p class="proj-comp"><strong>Compétences mobilisées :</strong> Logistique AC21.01 (cartographie flux) · Qualité AC21.02 (analyse données), AC21.03 (performance) · Supply Chain AC11.01</p>
+        <div class="proj-learn">
+          <i class="fa-solid fa-lightbulb" style="color:var(--gold);margin-right:6px;font-size:0.8rem"></i>
+          Structurer une démarche d'analyse, hiérarchiser les priorités par la méthode ABC, construire des indicateurs pertinents et les présenter à une équipe.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Analyse ABC</span>
+          <span class="proj-tag">Tableau de bord Excel</span>
+          <span class="proj-tag">KPI</span>
+          <span class="proj-tag">Cartographie flux</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-left">
+        <div class="proj-num">03</div>
+        <div>
+          <div class="proj-label-sm">Mission alternance</div>
+          <div class="proj-title"><span data-editable data-label="Titre projet 3">Réorganisation réserve — Méthode 5S</span></div>
+          <div class="proj-type"><i class="fa-solid fa-briefcase" style="margin-right:4px;color:var(--gold)"></i> Île aux Trésors</div>
+        </div>
+      </div>
+      <div class="proj-right">
+        <p class="proj-desc">Mission confiée en autonomie : réorganisation complète de la réserve du magasin selon la démarche 5S (Trier, Ranger, Nettoyer, Standardiser, Maintenir). Résultat : amélioration mesurable du flux de rangement et réduction du temps de recherche produit.</p>
+        <p class="proj-comp"><strong>Compétences mobilisées :</strong> Qualité AC21.01 (amélioration continue) · Organisation AC21.01 (implantation) · Logistique AC21.02 (gestion stock)</p>
+        <div class="proj-learn">
+          <i class="fa-solid fa-lightbulb" style="color:var(--gold);margin-right:6px;font-size:0.8rem"></i>
+          Conduire une démarche 5S en autonomie dans un environnement professionnel réel, convaincre les collègues d'adopter un nouveau standard de rangement.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">5S</span>
+          <span class="proj-tag">Amélioration continue</span>
+          <span class="proj-tag">Gestion d'espace</span>
+          <span class="proj-tag">Terrain réel</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-eyebrow">05</div>
+    <h2>Me <em>contacter</em></h2>
+    <p class="section-intro"><span data-editable data-label="Intro Contact">Recruteur, entreprise ou école ? N'hésitez pas à me contacter.</span></p>
+  </div>
+  <div class="contact-grid stagger">
+    <div class="contact-card">
+      <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+      <div class="contact-label">Email</div>
+      <div class="contact-value"><a href="mailto:nguyenhamyhanh@gmail.com"><span data-editable data-label="Email">nguyenhamyhanh@gmail.com</span></a></div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+      <div class="contact-label">Téléphone</div>
+      <div class="contact-value"><span data-editable data-label="Téléphone">+33 7 81 60 75 67</span></div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon"><i class="fa-brands fa-linkedin"></i></div>
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-value"><a href="https://linkedin.com/in/hmhnguyen" target="_blank">linkedin.com/in/hmhnguyen</a></div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+      <div class="contact-label">Localisation</div>
+      <div class="contact-value"><span data-editable data-label="Localisation">Le Perreux-sur-Marne (94)</span><br>
+      <span style="font-size:0.8rem;color:rgba(255,255,255,0.4)">IUT de Montreuil · BUT QLIO S4</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Ha My Hanh Nguyen &nbsp;·&nbsp; Portfolio BUT QLIO S4 &nbsp;·&nbsp; IUT de Montreuil &nbsp;·&nbsp; 2025–2026
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger').forEach(el => io.observe(el));
+</script>
+
+<!-- ═══════════ EDIT SYSTEM ═══════════ -->
+<style>
+#edit-toggle {
+  position: fixed; bottom: 24px; right: 24px; z-index: 10000;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #0a1628; color: #c9a84c;
+  border: 2px solid #c9a84c; cursor: pointer;
+  font-size: 22px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  transition: all 0.2s;
+}
+#edit-toggle:hover { transform: scale(1.1); }
+#edit-toggle.active { background: #c9a84c; color: #0a1628; }
+
+#edit-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #0a1628;
+  border-top: 1px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 24px;
+  font-family: 'Outfit', sans-serif;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
+}
+#edit-bar.visible { transform: translateY(0); }
+
+.eb-logo { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a84c; white-space: nowrap; }
+.eb-status { font-size: 12px; color: rgba(255,255,255,0.5); min-width: 200px; font-style: italic; }
+.eb-sep { width: 1px; height: 28px; background: rgba(201,168,76,0.2); flex-shrink: 0; }
+.eb-btn {
+  padding: 8px 18px; border: none; border-radius: 3px; cursor: pointer;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  transition: all 0.2s; white-space: nowrap;
+}
+.btn-save { background: #c9a84c; color: #0a1628; }
+.btn-save:hover { background: #e8c97a; }
+.btn-dl { background: rgba(201,168,76,0.15); color: #c9a84c; border: 1px solid rgba(201,168,76,0.3); }
+.btn-dl:hover { background: rgba(201,168,76,0.25); }
+.btn-quit { background: transparent; color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.1); }
+.btn-quit:hover { color: white; border-color: rgba(255,255,255,0.3); }
+
+/* Editable elements */
+body.edit-mode [data-editable] {
+  outline: 1px dashed rgba(201,168,76,0.5) !important;
+  border-radius: 2px;
+  cursor: text !important;
+  transition: outline 0.15s, background 0.15s;
+}
+body.edit-mode [data-editable]:hover {
+  outline: 2px solid #c9a84c !important;
+}
+body.edit-mode [data-editable]:focus {
+  outline: 2px solid #c9a84c !important;
+  background: rgba(201,168,76,0.06) !important;
+}
+
+/* Mode banner */
+#edit-banner {
+  position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-60px);
+  background: #c9a84c; color: #0a1628;
+  padding: 7px 22px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  border-radius: 3px; z-index: 9997; white-space: nowrap; pointer-events: none;
+  transition: transform 0.3s ease;
+}
+#edit-banner.visible { transform: translateX(-50%) translateY(0); }
+
+/* Toast */
+#eb-toast {
+  position: fixed; top: 24px; right: 24px; z-index: 99999;
+  background: #132240; color: white;
+  padding: 12px 20px; border-radius: 4px;
+  font-family: 'Outfit', sans-serif; font-size: 13px;
+  border-left: 3px solid #c9a84c;
+  opacity: 0; transform: translateY(-8px);
+  transition: all 0.3s; pointer-events: none;
+  max-width: 320px; line-height: 1.5;
+}
+#eb-toast.show { opacity: 1; transform: translateY(0); }
+</style>
+
+<button id="edit-toggle" title="Mode édition (cliquez pour modifier)" onclick="toggleEdit()">✏️</button>
+
+<div id="edit-bar">
+  <div>
+    <div class="eb-logo">✏️ Mode édition</div>
+    <div class="eb-status" id="eb-status">Cliquez sur un texte doré pour le modifier</div>
+  </div>
+  <div class="eb-sep"></div>
+  <button class="eb-btn btn-save" onclick="saveAndToast()">💾 Sauvegarder</button>
+  <button class="eb-btn btn-dl" onclick="downloadHTML()">⬇️ Télécharger .html</button>
+  <button class="eb-btn btn-quit" onclick="toggleEdit()">✕ Quitter</button>
+  <div style="margin-left:auto;font-size:10px;color:rgba(255,255,255,0.25);max-width:180px;line-height:1.5;">
+    Après modif → Télécharger → re-upload sur GitHub
+  </div>
+</div>
+
+<div id="edit-banner">✏️ Mode édition actif — Cliquez sur n'importe quel texte pour modifier</div>
+<div id="eb-toast"></div>
+
+<script>
+let editMode = false;
+
+function toggleEdit() {
+  editMode = !editMode;
+  const toggle = document.getElementById('edit-toggle');
+  const bar = document.getElementById('edit-bar');
+  const banner = document.getElementById('edit-banner');
+
+  document.body.classList.toggle('edit-mode', editMode);
+  toggle.classList.toggle('active', editMode);
+  toggle.textContent = editMode ? '✕' : '✏️';
+  bar.classList.toggle('visible', editMode);
+  banner.classList.toggle('visible', editMode);
+
+  document.querySelectorAll('[data-editable]').forEach(el => {
+    el.contentEditable = editMode ? 'true' : 'false';
+  });
+
+  if (editMode) showToast('✏️ Mode édition activé !\nCliquez sur n\'importe quel texte entouré pour le modifier directement.');
+  else showToast('Mode édition désactivé.');
+}
+
+function saveAndToast() {
+  document.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('data-modified'));
+  showToast('✅ Modifications sauvegardées dans la page !\nCliquez "Télécharger .html" pour mettre à jour votre site.');
+  document.getElementById('eb-status').textContent = 'Toutes les modifications sont sauvegardées ✓';
+}
+
+function downloadHTML() {
+  // Temporarily disable edit mode for clean export
+  document.querySelectorAll('[data-editable]').forEach(el => { el.contentEditable = 'false'; });
+  document.body.classList.remove('edit-mode');
+
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+  if (editMode) {
+    document.querySelectorAll('[data-editable]').forEach(el => { el.contentEditable = 'true'; });
+    document.body.classList.add('edit-mode');
+  }
+
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(blob),
+    download: 'portfolio_HaMyHanh_modifie.html'
+  });
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('⬇️ Fichier téléchargé !\nRe-uploadez ce fichier sur GitHub (remplacez index.html) pour mettre à jour votre site web.');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('eb-toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+document.addEventListener('input', e => {
+  if (e.target.hasAttribute('data-editable')) {
+    e.target.setAttribute('data-modified', '1');
+    document.getElementById('eb-status').textContent =
+      'Modification en cours : ' + (e.target.getAttribute('data-label') || 'texte') + ' ✏️';
+  }
+});
+</script>
+
+</body>
+</html>
